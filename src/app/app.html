@@ -1,0 +1,88 @@
+<form #myForm="ngForm" (ngSubmit)="submit(myForm)">
+  <h2>Registration</h2>
+
+  <label>Country:</label>
+  <select name="country" [(ngModel)]="selectedCountry" required #country="ngModel">
+    <option value="">აირჩიე ქვეყანა</option>
+    @for (c of countries; track c.id) {
+      <option [value]="c.id">{{ c.name }}</option>
+    }
+  </select>
+  @if (country.invalid && country.touched) {
+    <div>Country სავალდებულოა ❌</div>
+  }
+
+  <br /><br />
+
+  <label>City:</label>
+  <select
+    name="city"
+    [(ngModel)]="selectedCity"
+    required
+    #city="ngModel"
+    [disabled]="!selectedCountry"
+  >
+    <option value="">აირჩიე ქალაქი</option>
+
+    @for (c of filteredCities; track c.id) {
+      <option [value]="c.id">{{ c.name }}</option>
+    }
+  </select>
+
+  @if (city.invalid && city.touched) {
+    <div>City სავალდებულოა ❌</div>
+  }
+
+  <br /><br />
+
+  <label>Color:</label>
+  <input type="color" name="color" [(ngModel)]="color" required #colorRef="ngModel" />
+  @if (colorRef.invalid && colorRef.touched) {
+    <div>Color აუცილებელია ❌</div>
+  }
+
+  <br /><br />
+
+  <label>Full Body:</label>
+  <textarea
+    name="fullbody"
+    [(ngModel)]="fullbody"
+    required
+    minlength="5"
+    maxlength="500"
+    #body="ngModel"
+  ></textarea>
+
+  @if (body.invalid && body.touched) {
+    <div>მინ 5 და მაქს 500 სიმბოლო ❌</div>
+  }
+
+  <br /><br />
+
+  <label>
+    <input type="checkbox" name="active" [(ngModel)]="active" required #act="ngModel" />
+    Active
+  </label>
+
+  @if (act.invalid && act.touched) {
+    <div>უნდა მონიშნო ❌</div>
+  }
+
+  <br /><br />
+
+  <button type="submit">Submit</button>
+</form>
+
+<hr />
+
+@if (submittedData) {
+  <div>
+    <h3>შეყვანილი მონაცემები</h3>
+
+    <p>Country: {{ submittedData.country.name }} (ID: {{ submittedData.country.id }})</p>
+    <p>City: {{ submittedData.city.name }} (ID: {{ submittedData.city.id }})</p>
+    <p>Color: {{ submittedData.color }}</p>
+    <p>Text: {{ submittedData.fullbody }}</p>
+    <p>Active: {{ submittedData.active }}</p>
+  </div>
+}
